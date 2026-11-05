@@ -66,16 +66,20 @@ Shopify's own [`divided_by` filter reference](https://shopify.dev/docs/api/liqui
   assign viewport_difference = max_viewport | minus: min_viewport
   assign slope = rem_difference | divided_by: viewport_difference
 
-  assign vw_coefficient = slope | times: 100 | round: 4
+  assign vw_coefficient = slope | times: root_font_size | times: 100 | round: 4
   assign intercept_px = slope | times: min_viewport
   assign intercept_rem = mobile_rem | minus: intercept_px | round: 4
 %}
 --type-preset-h1-font-size: clamp({{ mobile_rem }}rem, {{ intercept_rem }}rem + {{ vw_coefficient }}vw, {{ desktop_rem }}rem);
 {% # With the defaults above (56px desktop, 32px mobile), this renders:
-   # --type-preset-h1-font-size: clamp(2rem, 1.6359rem + 0.0971vw, 3.5rem); %}
+   # --type-preset-h1-font-size: clamp(2rem, 1.6359rem + 1.5534vw, 3.5rem); %}
 ```
 
-The math behind it, in plain terms: `slope` is how many `rem` the size should grow for every one pixel the viewport widens — the straight line connecting "`mobile_rem` at `min_viewport`" to "`desktop_rem` at `max_viewport`." `vw_coefficient` turns that per-pixel slope into a `vw`-based CSS value (multiplying by 100, since `1vw` is 1% of the viewport width). `intercept_rem` is where that same line would sit at a viewport width of zero — it's frequently a smaller number than `mobile_rem`, or even negative, and that's expected: it's a mathematical anchor point for the formula, not a size anything actually renders at, because `clamp()`'s own `min` argument (`mobile_rem`) stops the value from ever going below the real minimum. Plug in `min_viewport` or `max_viewport` for the viewport width and the formula lands exactly on `mobile_rem` or `desktop_rem` — that's what "passes through both settings exactly" means concretely.
+:::caution[The vw coefficient needs the root font-size too — not just ×100]
+It's tempting to stop at `slope | times: 100`, since `1vw` is 1% of the viewport width. That's **not enough** on its own, and the mistake is easy to make because nothing errors — the page just renders a barely-fluid size that looks almost flat across every viewport width. [18.10's step-by-step derivation](/all-about-typography/fluid-type-scales-in-depth/#deriving-the-preferred-value-step-by-step) covers exactly why in full, but the short version: `slope` here was computed from `rem` values, and `rem` isn't "1 unit" — it's `root_font_size` px. `vw`, on the other hand, is always relative to raw viewport pixels, never to the root font-size. So converting a `rem`-based slope into a `vw` coefficient needs **two** multiplications, not one: once by `root_font_size` (to undo the `rem` scaling and get back to a plain pixel slope), and once by `100` (because `1vw` is only 1% of the viewport, not the whole thing). Skipping the first multiplication — as an earlier version of this exact page did — produces a coefficient exactly `root_font_size` times too small.
+:::
+
+The math behind it, in plain terms: `slope` is how many `rem` the size should grow for every one pixel the viewport widens — the straight line connecting "`mobile_rem` at `min_viewport`" to "`desktop_rem` at `max_viewport`." `vw_coefficient` turns that per-pixel, per-`rem` slope into a `vw`-based CSS value — first scaling it back up to a plain pixel slope (`times: root_font_size`), then converting that into "per 1% of viewport width" (`times: 100`), for the reason the caution above covers in full. `intercept_rem` is where that same line would sit at a viewport width of zero — it's frequently a smaller number than `mobile_rem`, or even negative, and that's expected: it's a mathematical anchor point for the formula, not a size anything actually renders at, because `clamp()`'s own `min` argument (`mobile_rem`) stops the value from ever going below the real minimum. Plug in `min_viewport` or `max_viewport` for the viewport width and the formula lands exactly on `mobile_rem` or `desktop_rem` — that's what "passes through both settings exactly" means concretely.
 
 :::tip[Skip clamp() entirely when the two sizes are equal]
 Per [18.10's own advice](/all-about-typography/fluid-type-scales-in-depth/#a-full-scale-across-every-heading-level) — reserve `clamp()` for sizes that actually benefit from scaling — a level where a merchant set the same desktop and mobile size doesn't need a fluid formula at all. Check for that case before computing the clamp, and fall back to a plain value:
@@ -108,7 +112,7 @@ The most direct way to produce all seven presets is to simply repeat the block a
       assign h1_mobile_rem = settings.type_size_h1_mobile | divided_by: root_font_size | round: 4
       assign h1_desktop_rem = settings.type_size_h1 | divided_by: root_font_size | round: 4
       assign h1_slope = h1_desktop_rem | minus: h1_mobile_rem | divided_by: viewport_difference
-      assign h1_vw = h1_slope | times: 100 | round: 4
+      assign h1_vw = h1_slope | times: root_font_size | times: 100 | round: 4
       assign h1_slope_at_min_viewport = h1_slope | times: min_viewport
       assign h1_intercept = h1_mobile_rem | minus: h1_slope_at_min_viewport | round: 4
     %}
@@ -118,7 +122,7 @@ The most direct way to produce all seven presets is to simply repeat the block a
       assign h2_mobile_rem = settings.type_size_h2_mobile | divided_by: root_font_size | round: 4
       assign h2_desktop_rem = settings.type_size_h2 | divided_by: root_font_size | round: 4
       assign h2_slope = h2_desktop_rem | minus: h2_mobile_rem | divided_by: viewport_difference
-      assign h2_vw = h2_slope | times: 100 | round: 4
+      assign h2_vw = h2_slope | times: root_font_size | times: 100 | round: 4
       assign h2_slope_at_min_viewport = h2_slope | times: min_viewport
       assign h2_intercept = h2_mobile_rem | minus: h2_slope_at_min_viewport | round: 4
     %}
@@ -165,7 +169,7 @@ The alternative is to list every level once, as a comma-separated string split i
       {%- else %}
         {% liquid
           assign slope = desktop_rem | minus: mobile_rem | divided_by: viewport_difference
-          assign vw_coefficient = slope | times: 100 | round: 4
+          assign vw_coefficient = slope | times: root_font_size | times: 100 | round: 4
           assign slope_at_min_viewport = slope | times: min_viewport
           assign intercept_rem = mobile_rem | minus: slope_at_min_viewport | round: 4
         %}
