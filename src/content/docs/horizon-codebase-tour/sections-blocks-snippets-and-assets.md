@@ -126,4 +126,5 @@ Pulling together the standout examples flagged across every table above, into on
 - [27.5. Naming & Code Conventions in Horizon](/horizon-codebase-tour/naming-and-code-conventions/)
 - [27.7. Performance & Accessibility Techniques in Horizon](/horizon-codebase-tour/performance-and-accessibility-techniques/)
 - [27.8. How Horizon Loads Images, Video & Media](/horizon-codebase-tour/how-horizon-loads-images-video-and-media/)
+- [27.12. Cross-File Systems: What to Touch for Each Feature](/horizon-codebase-tour/cross-file-systems-map/) — the same files, grouped by feature instead of by type
 - [Horizon theme source (GitHub)](https://github.com/Shopify/horizon)

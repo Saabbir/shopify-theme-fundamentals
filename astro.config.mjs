@@ -285,6 +285,7 @@ const sidebarConfig = [
             { label: '27.9. Using Horizon as a Skeleton for a New Theme', slug: 'horizon-codebase-tour/using-horizon-as-a-skeleton' },
             { label: '27.10. Building a Client Theme From Figma, on Horizon', slug: 'horizon-codebase-tour/building-a-client-theme-from-figma-on-horizon' },
             { label: '27.11. Dawn vs. Horizon Compared', slug: 'horizon-codebase-tour/dawn-vs-horizon-compared' },
+            { label: "27.12. Cross-File Systems: What to Touch for Each Feature", slug: 'horizon-codebase-tour/cross-file-systems-map' },
           ],
         },
         {

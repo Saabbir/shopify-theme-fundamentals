@@ -26,6 +26,7 @@ Every page in this chapter quotes real code and real counts fetched directly fro
 | [27.9. Using Horizon as a Skeleton for a New Theme](/horizon-codebase-tour/using-horizon-as-a-skeleton/) | A practical, step-by-step plan for what to keep, strip, and rebuild |
 | [27.10. Building a Client Theme From a Figma Design, Starting From Horizon](/horizon-codebase-tour/building-a-client-theme-from-figma-on-horizon/) | Auditing a Figma file against what Horizon already ships, and building genuinely custom sections that fit its existing systems instead of fighting them |
 | [27.11. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
+| [27.12. Cross-File Systems: What to Touch for Each Feature](/horizon-codebase-tour/cross-file-systems-map/) | 13 real systems — colors, hover states, media loading, cart, search, and more — each with the exact files you'd touch, verified by grepping every real `render` call |
 
 ## Further reading
 
