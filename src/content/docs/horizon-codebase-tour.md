@@ -24,7 +24,8 @@ Every page in this chapter quotes real code and real counts fetched directly fro
 | [27.7. Performance & Accessibility Techniques in Horizon](/horizon-codebase-tour/performance-and-accessibility-techniques/) | `fetchpriority`, section hydration, focus trapping, live regions, and every other real technique, with file counts |
 | [27.8. How Horizon Loads Images, Video & Media](/horizon-codebase-tour/how-horizon-loads-images-video-and-media/) | The real `srcset`/`sizes` math and the `<template>`-based deferred-video pattern |
 | [27.9. Using Horizon as a Skeleton for a New Theme](/horizon-codebase-tour/using-horizon-as-a-skeleton/) | A practical, step-by-step plan for what to keep, strip, and rebuild |
-| [27.10. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
+| [27.10. Building a Client Theme From a Figma Design, Starting From Horizon](/horizon-codebase-tour/building-a-client-theme-from-figma-on-horizon/) | Auditing a Figma file against what Horizon already ships, and building genuinely custom sections that fit its existing systems instead of fighting them |
+| [27.11. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
 
 ## Further reading
 

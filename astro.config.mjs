@@ -283,7 +283,8 @@ const sidebarConfig = [
             { label: '27.7. Performance & Accessibility Techniques in Horizon', slug: 'horizon-codebase-tour/performance-and-accessibility-techniques' },
             { label: '27.8. How Horizon Loads Images, Video & Media', slug: 'horizon-codebase-tour/how-horizon-loads-images-video-and-media' },
             { label: '27.9. Using Horizon as a Skeleton for a New Theme', slug: 'horizon-codebase-tour/using-horizon-as-a-skeleton' },
-            { label: '27.10. Dawn vs. Horizon Compared', slug: 'horizon-codebase-tour/dawn-vs-horizon-compared' },
+            { label: '27.10. Building a Client Theme From Figma, on Horizon', slug: 'horizon-codebase-tour/building-a-client-theme-from-figma-on-horizon' },
+            { label: '27.11. Dawn vs. Horizon Compared', slug: 'horizon-codebase-tour/dawn-vs-horizon-compared' },
           ],
         },
         {
