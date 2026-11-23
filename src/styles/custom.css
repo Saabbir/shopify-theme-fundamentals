@@ -284,3 +284,53 @@
     opacity: 1;
   }
 }
+
+/* Presentation-mode toggle — see public/scripts/keyboard-nav.js, which
+   creates this button and binds the ← / → navigation it turns on. */
+.presentation-toggle {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-xs);
+  line-height: 1.4;
+  color: var(--sl-color-gray-2);
+  background-color: var(--sl-color-bg-nav);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  box-shadow: var(--sl-shadow-md);
+  cursor: pointer;
+}
+
+.presentation-toggle:hover {
+  border-color: var(--sl-color-gray-2);
+  color: var(--sl-color-white);
+}
+
+.presentation-toggle:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.presentation-toggle--on {
+  color: var(--sl-color-accent-high);
+  background-color: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+}
+
+/* Out of the way on narrow screens — a presenter uses this on a laptop or
+   an external display, not a phone, and the fixed position would otherwise
+   sit on top of content at small viewport widths. */
+@media (max-width: 719px) {
+  .presentation-toggle {
+    display: none;
+  }
+}
+
+@media print {
+  .presentation-toggle {
+    display: none;
+  }
+}
