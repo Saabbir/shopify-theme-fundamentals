@@ -8,7 +8,7 @@ description: A practical walkthrough of Shopify's real Horizon theme — what's 
 Every other chapter on this site teaches the general mechanism — how a section works, how a color setting works, in the abstract. This chapter is different: it's a tour of one real, specific, currently-shipping theme — **Horizon**, Shopify's own first-party reference theme — read directly from its source code, to answer a very practical question: *if I'm about to build a new theme, what does Shopify's own flagship theme already give me, and what's actually worth reusing?*
 
 :::note[What's directly verified vs. general knowledge]
-The pages on colors and typography in this chapter quote real code fetched directly from Horizon's public repository — every variable name, setting name, and code snippet shown there is real, not reconstructed from memory. The pages on sections, blocks, and assets describe the general shape of those folders using Shopify's documented theme architecture plus specifically-sourced examples (cited inline); they are not a complete, verified file-by-file inventory, because Horizon's file tree changes between versions and a live listing wasn't reliably fetchable while writing this. For the complete, current file list, browse [github.com/Shopify/horizon](https://github.com/Shopify/horizon) directly — everything in this chapter will still make sense once you're looking at the real thing.
+Every page in this chapter quotes real code and real counts fetched directly from Horizon's public repository (version `4.4.0`) — every variable name, setting name, file count, and code snippet shown is real, not reconstructed from memory or approximated from Shopify's general documentation. [27.6](/horizon-codebase-tour/sections-blocks-snippets-and-assets/) in particular used to carry a caveat that a complete file-by-file inventory "wasn't reliably fetchable" — that's no longer true, and that page now counts and categorizes every section, block, and snippet Horizon actually ships.
 :::
 
 ## What's in this chapter
@@ -20,9 +20,11 @@ The pages on colors and typography in this chapter quote real code fetched direc
 | [27.3. How Horizon Sets Up Typography & Design Tokens](/horizon-codebase-tour/how-horizon-sets-up-typography-and-design-tokens/) | `theme-styles-variables.liquid` in full — font loading, fluid type presets, and the entire token system |
 | [27.4. Horizon's Typography System by the Numbers](/horizon-codebase-tour/horizons-typography-system-by-the-numbers/) | The real settings count, variant count, token count, and preset count — verified against current source |
 | [27.5. Naming & Code Conventions in Horizon](/horizon-codebase-tour/naming-and-code-conventions/) | The patterns that repeat throughout the real code — worth copying even if nothing else is |
-| [27.6. Sections, Blocks, Snippets & Assets at a Glance](/horizon-codebase-tour/sections-blocks-snippets-and-assets/) | What kind of content lives in each remaining folder, and how to explore it yourself |
-| [27.7. Using Horizon as a Skeleton for a New Theme](/horizon-codebase-tour/using-horizon-as-a-skeleton/) | A practical, step-by-step plan for what to keep, strip, and rebuild |
-| [27.8. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
+| [27.6. Sections, Blocks & Snippets: The Complete Catalog](/horizon-codebase-tour/sections-blocks-snippets-and-assets/) | Every one of the 42 sections, 95 blocks, and 144 snippets, counted and grouped by purpose — including which ones are worth copying into a non-Shopify theme |
+| [27.7. Performance & Accessibility Techniques in Horizon](/horizon-codebase-tour/performance-and-accessibility-techniques/) | `fetchpriority`, section hydration, focus trapping, live regions, and every other real technique, with file counts |
+| [27.8. How Horizon Loads Images, Video & Media](/horizon-codebase-tour/how-horizon-loads-images-video-and-media/) | The real `srcset`/`sizes` math and the `<template>`-based deferred-video pattern |
+| [27.9. Using Horizon as a Skeleton for a New Theme](/horizon-codebase-tour/using-horizon-as-a-skeleton/) | A practical, step-by-step plan for what to keep, strip, and rebuild |
+| [27.10. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
 
 ## Further reading
 

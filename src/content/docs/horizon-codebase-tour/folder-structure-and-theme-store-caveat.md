@@ -7,7 +7,7 @@ description: The top-level map of the repo, and a rule Shopify states explicitly
 
 ## What Horizon is
 
-Horizon is Shopify's current first-party flagship theme — the reference implementation Shopify's own themes team builds to showcase the latest Liquid Storefronts features, including theme blocks. It's a real, production-quality, actively-maintained theme (the current release at the time of writing is version 4.1.3), not a tutorial or a simplified teaching example — everything in it is the kind of code that ships to real stores.
+Horizon is Shopify's current first-party flagship theme — the reference implementation Shopify's own themes team builds to showcase the latest Liquid Storefronts features, including theme blocks. It's a real, production-quality, actively-maintained theme (the current release at the time of writing is version 4.4.0), not a tutorial or a simplified teaching example — everything in it is the kind of code that ships to real stores.
 
 ## The top-level folder structure
 

@@ -299,7 +299,7 @@ The same reasoning applies to `contrast-override.liquid`'s background-plus-text 
 
 - [17.3. The Color Palette Setting](/all-about-colors/color-palette-setting/)
 - [17.5. Every Color Filter in Depth](/all-about-colors/every-color-filter-in-depth/) — what `color_brightness`, `color_lighten`/`color_darken`, and `color_contrast` actually do and return
-- [27.8. Dawn vs. Horizon: Colors, Hover States, and Typography Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) — the same problems, solved the simpler, older way
+- [27.10. Dawn vs. Horizon: Colors, Hover States, and Typography Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) — the same problems, solved the simpler, older way
 - [`color-palette.liquid` (GitHub)](https://github.com/Shopify/horizon/blob/main/snippets/color-palette.liquid)
 - [`contrast-override.liquid` (GitHub)](https://github.com/Shopify/horizon/blob/main/snippets/contrast-override.liquid)
 - [`util-palette-hover-shift.liquid` (GitHub)](https://github.com/Shopify/horizon/blob/main/snippets/util-palette-hover-shift.liquid)
