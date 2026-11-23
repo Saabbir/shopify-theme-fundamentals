@@ -510,6 +510,15 @@ export default defineConfig({
           tag: 'script',
           attrs: { src: `${base}/scripts/sidebar-scroll.js`, defer: true },
         },
+        // Opt-in "presentation mode": a small floating toggle that, once
+        // turned on, lets ← / → move to the previous/next page in sidebar
+        // order (reusing Starlight's own rel="prev"/"next" pagination
+        // links), for presenting this site like a slide deck. Off by
+        // default. See public/scripts/keyboard-nav.js.
+        {
+          tag: 'script',
+          attrs: { src: `${base}/scripts/keyboard-nav.js`, defer: true },
+        },
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
