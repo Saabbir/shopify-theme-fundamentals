@@ -22,6 +22,7 @@ The pages on colors and typography in this chapter quote real code fetched direc
 | [27.5. Naming & Code Conventions in Horizon](/horizon-codebase-tour/naming-and-code-conventions/) | The patterns that repeat throughout the real code — worth copying even if nothing else is |
 | [27.6. Sections, Blocks, Snippets & Assets at a Glance](/horizon-codebase-tour/sections-blocks-snippets-and-assets/) | What kind of content lives in each remaining folder, and how to explore it yourself |
 | [27.7. Using Horizon as a Skeleton for a New Theme](/horizon-codebase-tour/using-horizon-as-a-skeleton/) | A practical, step-by-step plan for what to keep, strip, and rebuild |
+| [27.8. Dawn vs. Horizon Compared](/horizon-codebase-tour/dawn-vs-horizon-compared/) | The same colors, hover-state, and typography problems, solved two different ways — read side by side from both themes' real source |
 
 ## Further reading
 

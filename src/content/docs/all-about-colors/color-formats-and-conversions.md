@@ -7,6 +7,28 @@ description: Hex, RGB, HSL, and OKLCH — what a merchant's color picker actuall
 
 Most of the time, as [17.1](/all-about-colors/color-fundamentals/) covers, you'll pass a merchant's color straight through without touching it. This page is for the remaining cases — deriving a hover state from a color the merchant never picked a second time for, or feeding a value into something that needs saturation and lightness as separate numbers — where you need to understand the format itself, not just pass it along.
 
+## RGB, alpha, and HSL — what each word actually means
+
+Before any of the properties or filters below make sense, it helps to know what the words themselves are describing — not as code, just as concepts, the way you'd explain them to someone who's never touched a color picker.
+
+**Red, green, blue (RGB).** A screen makes every color by mixing three colored lights — red, green, and blue — at different strengths. Each one is a number from 0 (that light is off) to 255 (that light is at full strength). `255, 102, 0` means red at full strength, green a little over a third of the way up, blue off entirely — which is why that combination comes out as orange. 255 isn't an arbitrary round number either: a screen stores each channel's strength in eight bits, and eight bits can count from 0 up to exactly 255 — one byte per channel, the actual reason this specific ceiling shows up everywhere in color code, not something Shopify chose.
+
+**Alpha.** How see-through a color is, from `0` (completely invisible — you can't tell what color it even is) to `1` (completely solid, nothing behind it shows through). A button at `0.5` alpha lets whatever's behind it show through at half strength. This is the one RGB alone can't express — plain RGB always describes a fully solid color, which is why a fourth number has to be added on top of it.
+
+**RGBA.** Exactly RGB, with that alpha number tacked on as a fourth value — `255, 102, 0, 0.5` is the same orange as before, now at half transparency. Any time you see a fourth number after red/green/blue, that's what it's for.
+
+**Hue.** Which color, independent of how intense or how light/dark it is — think of it as a single number marking a position around a color wheel, from `0` to `360` (the two ends meet, so `0` and `360` are the same spot). `0` is red, `120` is green, `240` is blue, and everything else is somewhere between those.
+
+**Saturation.** How intense or vivid a color is, from `0` (completely gray — no color left at all, just a shade of gray) to `100` (as vivid and intense as that hue can possibly get). A low-saturation red looks dusty or muted; a high-saturation red looks like a fire engine.
+
+**Lightness.** How close a color sits to black or white, from `0` (pure black, no matter what the hue or saturation say) to `100` (pure white, same caveat). A color's hue and saturation stop mattering entirely at the extremes — everything is black at lightness `0`.
+
+**HSL.** Hue, saturation, and lightness together, as one format — the same information RGB carries, just split into three numbers that each mean one specific thing on their own, instead of three numbers (red/green/blue) that only mean something in combination. That's the whole reason HSL exists: it's easier for a human (or a line of Liquid) to reason about "make this 20% lighter" when lightness is already its own separate number, rather than figuring out how much to add to each of red, green, and blue to get the same effect.
+
+:::note[Brightness is a different number from lightness]
+Later on this site you'll meet a filter called `color_brightness`, and it's tempting to assume "brightness" is just another name for the lightness number above. It isn't — `color_brightness` returns a number on the same 0–255 scale as a single RGB channel, not HSL's 0–100 scale, and it's calculated differently (a weighted blend of the red, green, and blue channels, not a pure HSL value). [17.5. Every Color Filter in Depth](/all-about-colors/every-color-filter-in-depth/) covers exactly what that calculation is and why Horizon's real source leans on it so heavily.
+:::
+
 ## What a `color` setting actually returns
 
 When a merchant picks a color in the theme editor, `settings.your_color_id` (a **theme-wide** setting — the section/block equivalent is `section.settings.your_color_id` / `block.settings.your_color_id`) prints as a plain hex string, like `#ff6600`, the moment you drop it straight into an inline style or CSS custom property. That's the one format you can always count on without converting anything, and most of the time it's all you need:

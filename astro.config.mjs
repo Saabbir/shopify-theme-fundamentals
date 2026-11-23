@@ -281,6 +281,7 @@ const sidebarConfig = [
             { label: '27.5. Naming & Code Conventions in Horizon', slug: 'horizon-codebase-tour/naming-and-code-conventions' },
             { label: '27.6. Sections, Blocks, Snippets & Assets at a Glance', slug: 'horizon-codebase-tour/sections-blocks-snippets-and-assets' },
             { label: '27.7. Using Horizon as a Skeleton for a New Theme', slug: 'horizon-codebase-tour/using-horizon-as-a-skeleton' },
+            { label: '27.8. Dawn vs. Horizon Compared', slug: 'horizon-codebase-tour/dawn-vs-horizon-compared' },
           ],
         },
         {

@@ -69,12 +69,20 @@ Changes one named channel while leaving the others alone — this is how you'd a
 
 ## Measuring brightness
 
+Every color-coordination problem on this site eventually reduces to one question: is this specific color, overall, closer to light or closer to dark? You could try to answer that by eyeballing the red/green/blue numbers yourself, but a bright yellow (`255, 255, 0`) and a dark navy (`0, 0, 128`) don't compare cleanly channel by channel — you need one single number that sums up "how light is this, overall," and that's exactly what this filter gives you:
+
 ```liquid
 {{ "#ff6600" | color_brightness }}
 {% # => a number from 0 (black) to 255 (white) %}
 ```
 
-Returns a single brightness value for a color — useful for deciding, programmatically, whether a color is "light" or "dark" overall, without checking individual channels yourself. [17.3. The Color Palette Setting](/all-about-colors/color-palette-setting/) and [27.2. How Horizon Sets Up Colors](/horizon-codebase-tour/how-horizon-sets-up-colors/) both use this to find the lightest and darkest color in a merchant's palette automatically.
+Returns a single brightness value for a color — useful for deciding, programmatically, whether a color is "light" or "dark" overall, without checking individual channels yourself.
+
+:::note[Brightness (0–255) is not the same number as HSL lightness (0–100)]
+It's easy to assume `color_brightness` is just another way of asking for a color's HSL lightness, since both are trying to answer "how light is this color?" They're not the same calculation, and they don't even share a scale. HSL lightness runs `0`–`100` and is defined purely from the color's own hue/saturation math. `color_brightness` runs `0`–`255` — the same range as one raw RGB channel — and is a weighted blend of the red, green, and blue channels instead (roughly, red and green contribute more to how "bright" a color looks to a human eye than blue does, so they're weighted more heavily than a simple average of the three would give you). Two colors can report noticeably different brightness and lightness values for exactly this reason. The practical takeaway: when you see a brightness number being compared against `128`, `40`, or `190` elsewhere in this chapter (or in Horizon's real source on [27.2. How Horizon Sets Up Colors](/horizon-codebase-tour/how-horizon-sets-up-colors/)), that's always this 0–255 `color_brightness` scale — never the 0–100 HSL lightness scale from [17.4](/all-about-colors/color-formats-and-conversions/).
+:::
+
+[17.3. The Color Palette Setting](/all-about-colors/color-palette-setting/) and [27.2. How Horizon Sets Up Colors](/horizon-codebase-tour/how-horizon-sets-up-colors/) both use this to find the lightest and darkest color in a merchant's palette automatically.
 
 ## Checking contrast between two colors
 
